@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOM Allocation 比例处理</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="primary-nav">
+      <div class="brand-mark">BOM</div>
+      <button class="nav-item active" type="button" title="比例处理">
+        <span class="nav-dot"></span>
+        <span>比例</span>
+      </button>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <h1>BOM Allocation 比例处理</h1>
+          <p>按原表比例规则批量生成 Allocation 结果</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-pill" id="runtimeStatus">待处理</span>
+        </div>
+      </header>
+
+      <section class="upload-layout">
+        <form id="processForm" class="upload-panel">
+          <div class="panel-title">
+            <h2>文件上传</h2>
+            <button class="ghost-button" type="reset" id="resetButton">重置</button>
+          </div>
+
+          <label class="drop-zone" id="sourceDrop">
+            <span class="drop-title">原表</span>
+            <span class="drop-name" id="sourceName">选择 .xlsx 文件</span>
+            <input id="sourceFile" name="source" type="file" accept=".xlsx,.xlsm" required>
+          </label>
+
+          <label class="drop-zone multi" id="allocationDrop">
+            <span class="drop-title">Allocation</span>
+            <span class="drop-name" id="allocationName">可一次选择多个文件</span>
+            <input id="allocationFiles" name="allocations" type="file" accept=".xlsx,.xlsm" multiple required>
+          </label>
+
+          <div class="rule-panel">
+            <div>
+              <span class="rule-label">匹配口径</span>
+              <strong>机种 + APN集合</strong>
+            </div>
+            <div>
+              <span class="rule-label">输出列</span>
+              <strong>New% / 比例</strong>
+            </div>
+            <div>
+              <span class="rule-label">未命中</span>
+              <strong>#</strong>
+            </div>
+          </div>
+
+          <button class="primary-button" type="submit" id="submitButton">开始处理</button>
+          <div class="message" id="message"></div>
+        </form>
+
+        <section class="summary-panel">
+          <div class="panel-title">
+            <h2>处理结果</h2>
+            <a class="zip-link hidden" id="zipLink" href="#">下载全部</a>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span>文件数</span>
+              <strong id="fileCount">0</strong>
+            </div>
+            <div class="kpi">
+              <span>已填行</span>
+              <strong id="filledRows">0</strong>
+            </div>
+            <div class="kpi">
+              <span># 行</span>
+              <strong id="hashRows">0</strong>
+            </div>
+            <div class="kpi">
+              <span>合格组</span>
+              <strong id="filledGroups">0</strong>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>文件</th>
+                  <th>输出列</th>
+                  <th>已填</th>
+                  <th>#</th>
+                  <th>合计100组</th>
+                  <th>下载</th>
+                </tr>
+              </thead>
+              <tbody id="resultBody">
+                <tr class="empty-row">
+                  <td colspan="6">暂无结果</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
