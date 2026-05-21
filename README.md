@@ -31,3 +31,13 @@ bom_allocation_web/.venv/bin/python -m unittest bom_allocation_web.tests.test_pr
 
 GitHub 可以用于私有源码托管和 GitHub Actions 自动测试。
 
+## GitHub Codespaces
+
+放到 GitHub 私有仓库后，可以用 Codespaces 打开仓库，然后运行：
+
+```bash
+cd ..
+python -m bom_allocation_web.server --host 0.0.0.0 --port 8765
+```
+
+Codespaces 会自动转发 `8765` 端口。
