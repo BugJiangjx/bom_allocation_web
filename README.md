@@ -27,7 +27,14 @@ bom_allocation_web/.venv/bin/python -m unittest bom_allocation_web.tests.test_pr
 
 ## 部署说明
 
-这个项目包含 Python 后端接口 `/api/process`，不能直接部署到 GitHub Pages，因为 GitHub Pages 只托管静态文件。推荐部署到 Render、Railway、Fly.io、VPS 或公司内网服务器。
+这个项目包含 Python 后端接口 `/api/process`，不能直接部署到 GitHub Pages，因为 GitHub Pages 只托管静态文件。项目已提供 `app.py` 和 `vercel.json`，可以部署到 Vercel Python Runtime。
+
+在 Vercel 导入 GitHub 仓库时：
+
+- Framework Preset：`Python`
+- Root Directory：`.`
+- Build Command：保持 `None`
+- Output Directory：保持 `N/A`
 
 GitHub 可以用于私有源码托管和 GitHub Actions 自动测试。
 
