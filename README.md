@@ -1,6 +1,6 @@
 # BOM Allocation Web
 
-一个本地运行的 BOM Allocation Excel 处理工具，提供网页上传入口，按原表索引批量填充 Allocation 表比例并下载结果。
+一个用于处理文档的本地 BOM Allocation Excel 处理工具，提供网页上传入口，按原表索引批量填充 Allocation 表比例并下载结果。
 
 ## 本地运行
 
